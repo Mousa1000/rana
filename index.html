@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطوبتنا 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;color:#fff;font-family:'Cairo',Tahoma,Arial,sans-serif;text-align:center;background:#12040a;overflow-x:hidden}
+body:not(.open){overflow:hidden;height:100vh}
+.bg{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#5a1630 0%,#2a0b1a 55%,#12040a 100%);z-index:0}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:300px;height:300px;background:#ff4d7d;top:-80px;right:-60px}
+.o2{width:260px;height:260px;background:#b4235a;bottom:-60px;left:-60px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(40px,60px) scale(1.25)}}
+#cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#intro{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity 1.2s ease,transform 1.4s ease,visibility 0s 1.4s}
+body.open #intro{opacity:0;transform:scale(1.1);visibility:hidden;pointer-events:none}
+.hero{width:160px;height:160px;cursor:pointer;animation:fl 4.5s ease-in-out infinite;filter:drop-shadow(0 12px 32px rgba(255,40,80,.55))}
+@keyframes fl{50%{transform:translateY(-12px) rotate(4deg)}}
+h1{font-size:30px;font-weight:900;margin:18px 0 4px;background:linear-gradient(90deg,#ffd6e3,#ff7aa2,#ffd6e3);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub{opacity:.85;font-size:17px;margin:4px 0 24px}
+button{font-family:inherit;font-size:20px;font-weight:700;color:#fff;border:0;border-radius:999px;padding:13px 38px;cursor:pointer;background:linear-gradient(135deg,#ff4d7d,#c2185b);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 18px rgba(255,77,125,.45)}50%{box-shadow:0 0 40px rgba(255,77,125,.95)}}
+#main{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:calc(34px + env(safe-area-inset-top,0px)) 20px calc(60px + env(safe-area-inset-bottom,0px))}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.ring{font-size:50px}
+.names{font-size:32px;font-weight:900;margin:4px 0 18px;color:#ffd6e3;text-shadow:0 0 20px #ff4d7d}
+.frame{width:min(78vw,300px);animation:fl2 6s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-8px)}}
+.frame img{display:block;width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:26px;border:3px solid rgba(255,214,227,.9);box-shadow:0 0 40px rgba(255,77,125,.6)}
+#typed{max-width:420px;margin:24px auto 8px;min-height:160px}
+#typed p{margin:6px 0;font-size:19px;line-height:1.95;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+#typed p.cur::after{content:'|';margin-right:2px;animation:bl .7s infinite}
+@keyframes bl{50%{opacity:0}}
+.date{margin-top:12px;padding:18px 18px 16px;border:1px solid rgba(255,214,227,.35);border-radius:22px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:420px;width:100%}
+.date b{display:block;font-size:20px;color:#ffd6e3;margin-bottom:6px}
+.msg{font-size:17px;margin:0 0 10px;opacity:.9}
+.cd{display:flex;justify-content:center;gap:10px}
+.cd div{min-width:66px;padding:9px 4px;border-radius:16px;background:rgba(255,77,125,.22)}
+.cd span{display:block;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;opacity:.85}
+.mute{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:5;font-size:20px;padding:6px 12px;animation:none;background:rgba(255,255,255,.15)}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="orb o1"></div><div class="orb o2"></div>
+<canvas id="cv"></canvas>
+
+<section id="intro">
+  <img class="hero" id="hero" alt="وردة">
+  <h1 id="hello"></h1>
+  <p class="sub">في حاجة حلوة مستنياكي جوه</p>
+  <button id="openBtn">افتحي هديتك 💝</button>
+</section>
+
+<main id="main">
+  <button class="mute" id="mute">🔊</button>
+  <div class="ring rv" id="ring">💍</div>
+  <div class="names rv" id="names"></div>
+  <div class="frame rv" id="frame"><img src="photo.jpg" alt="صورتنا"></div>
+  <div id="typed"></div>
+  <div class="date rv" id="dateBox">
+    <b id="dateTxt"></b>
+    <p class="msg" id="head"></p>
+    <div class="cd">
+      <div><span id="cd">0</span><small>يوم</small></div>
+      <div><span id="ch">0</span><small>ساعة</small></div>
+      <div><span id="cm">0</span><small>دقيقة</small></div>
+      <div><span id="cs">0</span><small>ثانية</small></div>
+    </div>
+  </div>
+</main>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+// ===== عدّل هنا بس =====
+var NAME1 = 'موسى';
+var NAME2 = 'رنا';
+var DATE  = '2026-11-18T00:00:00';   // يوم الخطوبة. لو عايز تضيف الساعة: 2026-11-18T20:00:00
+var LINES = [
+  'من أول يوم شُفتك فيه وأنا عارف إنك نصيبي ❤️',
+  'ربنا يجمعنا على الخير دايماً ويبارك لنا في خطوبتنا.',
+  'وعد مني أكون سندك وأمانك وأحلى أيام عمرك. 🌹',
+  'بحبك أكتر من أي كلام.'
+];
+// =======================
+
+var $ = function(i){return document.getElementById(i)};
+$('hello').textContent = 'أهلاً يا ' + NAME2 + ' 💕';
+$('names').textContent = NAME1 + ' ❤️ ' + NAME2;
+
+/* ---------- ورد حقيقي مرسوم SVG ---------- */
+function img(s){var i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return i}
+function rose(a,b,c){
+  var P='<path d="M50 54C24 52 12 28 28 14C40 5 60 5 72 14C88 28 76 52 50 54Z" fill="url(#g)" stroke="#3a0010" stroke-opacity=".3" stroke-width=".8"/>';
+  var s='<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="'+a+'"/><stop offset=".65" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></radialGradient></defs>',i;
+  for(i=0;i<5;i++) s+='<g transform="rotate('+i*72+' 50 50)">'+P+'</g>';
+  s+='<circle cx="50" cy="50" r="34" fill="#000" opacity=".2"/>';
+  for(i=0;i<5;i++) s+='<g transform="rotate('+(i*72+36)+' 50 50) translate(50 50) scale(.72) translate(-50 -50)">'+P+'</g>';
+  s+='<circle cx="50" cy="50" r="22" fill="#000" opacity=".2"/>';
+  for(i=0;i<4;i++) s+='<g transform="rotate('+(i*90+10)+' 50 50) translate(50 50) scale(.46) translate(-50 -50)">'+P+'</g>';
+  s+='<circle cx="50" cy="50" r="7" fill="url(#g)" stroke="#3a0010" stroke-opacity=".5"/><path d="M44 50c2-6 10-6 12 0" fill="none" stroke="#3a0010" stroke-opacity=".5" stroke-width="1.2"/></svg>';
+  return img(s);
+}
+function petal(a,b){
+  var d='M30 3C54 14 60 48 30 77C0 48 6 14 30 3Z';
+  return img('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 60 80"><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><path d="'+d+'" fill="url(#p)"/><path d="M30 12C31 30 31 50 30 70" stroke="#fff" stroke-opacity=".18" stroke-width="1.5" fill="none"/><path d="'+d+'" fill="none" stroke="#3a0010" stroke-opacity=".25"/></svg>');
+}
+var HEADS=[rose('#ff6a7d','#c4112f','#6a0618'),rose('#ffb3c4','#e8567a','#9c1c43'),rose('#ff4a5e','#a50a24','#560010')];
+var PET=[petal('#ff7a8a','#b0102c'),petal('#ffc2d1','#e0486f'),petal('#e03050','#7a0a1e')];
+$('hero').src = HEADS[0].src;
+
+/* ---------- كانفاس: حركة انسيابية ---------- */
+var cv=$('cv'),cx=cv.getContext('2d'),W,H,DPR=Math.min(devicePixelRatio||1,2),ps=[];
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+function rnd(n){return Math.floor(Math.random()*n)}
+function mk(rose,x,y,vx,vy,burst){
+  var z=.45+Math.random()*.85;
+  ps.push({r:rose,img:rose?HEADS[rnd(3)]:PET[rnd(3)],x:x,y:y,vx:vx,vy:vy,z:z,
+    s:(rose?30:17)*z+(rose?12:6),rot:Math.random()*6.28,vr:(Math.random()-.5)*(rose?1:2.2),
+    ph:Math.random()*6.28,fl:.7+Math.random()*1.4,sw:18+Math.random()*28,b:burst});
+}
+function fall(rose){mk(rose,Math.random()*W,-60,0,0,false)}
+for(var i=0;i<12;i++) mk(false,Math.random()*W,Math.random()*H,0,0,false);
+var last=0,acc1=0,acc2=0;
+function loop(t){
+  var dt=Math.min((t-last)/1000||.016,.05);last=t;
+  acc1+=dt;acc2+=dt;
+  if(acc1>.5&&ps.length<80){acc1=0;fall(false)}
+  if(acc2>2.4&&ps.length<80){acc2=0;fall(true)}
+  cx.clearRect(0,0,W,H);
+  for(var i=ps.length-1;i>=0;i--){
+    var p=ps[i];
+    p.ph+=dt*p.fl;p.rot+=p.vr*dt;
+    if(p.b){p.vy+=150*dt;p.vy-=p.vy*1.6*dt;p.vx-=p.vx*1.6*dt}
+    else{p.vy=22+48*p.z}
+    p.x+=(p.vx+Math.sin(p.ph)*p.sw)*dt;p.y+=p.vy*dt;
+    if(p.y>H+90){ps.splice(i,1);continue}
+    var im=p.img;if(!im.complete||!im.naturalWidth)continue;
+    cx.save();cx.globalAlpha=Math.min(1,.5+.4*p.z);cx.translate(p.x,p.y);cx.rotate(p.rot);
+    if(p.r){cx.scale(1,.85+.15*Math.cos(p.ph));cx.drawImage(im,-p.s/2,-p.s/2,p.s,p.s)}
+    else{cx.scale(Math.max(.22,Math.abs(Math.cos(p.ph*1.3))),1);cx.drawImage(im,-p.s/2,-p.s*.67,p.s,p.s*1.33)}
+    cx.restore();
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function shower(roses,petals,ms){
+  for(var i=0;i<roses+petals;i++)(function(isRose){
+    setTimeout(function(){mk(isRose,Math.random()*W,H+50,(Math.random()-.5)*320,-(750+Math.random()*450),true)},Math.random()*ms);
+  })(i<roses);
+}
+addEventListener('pointerdown',function(e){
+  for(var i=0;i<9;i++)mk(false,e.clientX,e.clientY,(Math.random()-.5)*420,-(250+Math.random()*350),true);
+});
+
+/* ---------- كتابة الكلام ---------- */
+function typeLines(i){
+  if(i>=LINES.length){setTimeout(function(){$('dateBox').classList.add('in')},500);return}
+  var p=document.createElement('p');p.className='cur';$('typed').appendChild(p);
+  var t=LINES[i],k=0;
+  (function step(){
+    p.textContent=t.slice(0,++k);
+    var c=t.charAt(k-1),d=48+Math.random()*50;
+    if(',.!؟،❤🌹'.indexOf(c)>-1)d+=320;
+    if(k<t.length)setTimeout(step,d);
+    else{p.classList.remove('cur');setTimeout(function(){typeLines(i+1)},700)}
+  })();
+}
+
+/* ---------- العدّاد من يوم الخطوبة ---------- */
+function tick(){
+  var diff=new Date(DATE)-new Date(),a=Math.abs(diff);
+  $('head').textContent=diff>0?'باقي على خطوبتنا':'عدّى على خطوبتنا';
+  $('cd').textContent=Math.floor(a/864e5);
+  $('ch').textContent=Math.floor(a%864e5/36e5);
+  $('cm').textContent=Math.floor(a%36e5/6e4);
+  $('cs').textContent=Math.floor(a%6e4/1e3);
+}
+
+/* ---------- فتح الهدية ---------- */
+var opened=false;
+function openGift(){
+  if(opened)return;opened=true;
+  $('dateTxt').textContent='💍 '+new Date(DATE).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  tick();setInterval(tick,1000);
+  document.body.classList.add('open');
+  scrollTo(0,0);
+  shower(14,26,1400);
+  setTimeout(function(){shower(8,16,1800)},2600);
+  setTimeout(function(){$('ring').classList.add('in')},500);
+  setTimeout(function(){$('names').classList.add('in')},900);
+  setTimeout(function(){$('frame').classList.add('in')},1400);
+  setTimeout(function(){typeLines(0)},2800);
+  var a=$('song');a.volume=0;a.play().catch(function(){});
+  var v=0,f=setInterval(function(){v=Math.min(.8,v+.04);a.volume=v;if(v>=.8)clearInterval(f)},150);
+}
+$('openBtn').onclick=openGift;
+$('hero').onclick=openGift;
+$('mute').onclick=function(){
+  var a=$('song');
+  if(a.paused){a.play();this.textContent='🔊'}else{a.pause();this.textContent='🔇'}
+};
+</script>
+</body>
+</html>
